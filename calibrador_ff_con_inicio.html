@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>CALIBRADOR FF</title>
+<style>
+:root{--bg:#080808;--panel:#141414;--panel2:#1c1c1c;--red:#ff2638;--muted:#a6a6a6;--line:#333}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#401018 0,#0a090a 38%,#070707 75%);color:#f6f6f6;font:15px system-ui,Arial,sans-serif}
+header{padding:24px 18px 18px;text-align:center;border-bottom:1px solid #4a171d}header .logo{font-size:12px;letter-spacing:5px;color:#ff6672;font-weight:800}h1{margin:7px 0 2px;font-size:29px;letter-spacing:1px}h1 span{color:var(--red)}header p{margin:6px 0 0;color:var(--muted);font-size:12px}
+main{max-width:760px;margin:auto;padding:16px 14px 36px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}.tab{background:#191919;border:1px solid #333;color:#ddd;padding:11px 4px;border-radius:12px;font-weight:700;font-size:12px}.tab.active{background:#391017;border-color:var(--red);color:#fff}
+section{display:none}section.active{display:block}.card{background:linear-gradient(145deg,#191919,#101010);border:1px solid #343434;border-radius:17px;padding:16px;margin:10px 0;box-shadow:0 8px 25px #0008}.card h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#0d0d0d;border:1px solid #2b2b2b;border-radius:12px;padding:12px}.stat b{display:block;color:#ff5967;font-size:22px}.stat small{color:#aaa}
+button,select,input{font:inherit}button.action{background:linear-gradient(90deg,#c70f25,#ff3042);border:0;color:white;border-radius:12px;padding:12px 15px;font-weight:800;width:100%;margin-top:9px}button.secondary{background:#242424;border:1px solid #444;color:#eee}
+.row{display:flex;gap:8px}.row>*{flex:1}.status{padding:10px;border-radius:10px;background:#101010;border:1px solid #333;color:#ccc;font-size:12px;margin-top:10px}
+select{width:100%;background:#101010;color:white;border:1px solid #444;border-radius:10px;padding:11px;margin:5px 0 12px}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{background:#101010;border:1px solid #303030;border-radius:12px;padding:11px}.field label{display:flex;justify-content:space-between;font-size:12px;color:#ccc}.field output{color:#ff5967;font-weight:800}.field input{width:100%;accent-color:var(--red);margin:12px 0 0}
+.sensorgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.axis{background:#101010;border:1px solid #333;border-radius:11px;padding:10px;text-align:center}.axis strong{display:block;color:#ff5967;font-size:18px}.axis span{font-size:11px;color:#aaa}
+footer{text-align:center;color:#777;font-size:11px;padding:15px}
+@media(max-width:390px){.tabs{grid-template-columns:repeat(2,1fr)}.profile{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">GAMING SENSOR LAB</div><h1>CALIBRADOR <span>FF</span></h1><p>Herramienta independiente de calibraci贸n y perfiles</p></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="inicio">INICIO</button><button class="tab" data-tab="sensores">SENSORES</button><button class="tab" data-tab="calibrar">CALIBRAR</button><button class="tab" data-tab="sensibilidad">SENSIBILIDAD</button>
+</div>
+<section id="inicio" class="active">
+<div class="card"><h2>Panel de control</h2><p class="muted">Comprueba los sensores del tel茅fono y guarda tus perfiles manuales. Esta herramienta no modifica Free Fire ni controla la mira.</p><div class="statgrid"><div class="stat"><b id="homeSensor">--</b><small>Estado de sensores</small></div><div class="stat"><b id="homeProfile">BR</b><small>Perfil seleccionado</small></div></div><div class="status" id="homeStatus">Pulsa 芦Iniciar sensores禄 en la pesta帽a Sensores para comprobar el dispositivo.</div></div>
+<div class="card"><h2>Perfiles disponibles</h2><div class="muted">BR 路 DECLA 路 Lobo Solitario 路 PVP 路 COMPE</div></div>
+</section>
+<section id="sensores">
+<div class="card"><h2>Lectura de movimiento</h2><p class="muted">Los sensores solo se leen despu茅s de que aceptes el permiso del navegador, si est谩 disponible.</p><div class="row"><button class="action" id="startSensors">Iniciar sensores</button><button class="action secondary" id="stopSensors">Detener</button></div><div class="status" id="sensorStatus">Sensores detenidos.</div></div>
+<div class="card"><h2>Aceler贸metro (m/s虏)</h2><div class="sensorgrid"><div class="axis"><strong id="ax">--</strong><span>X</span></div><div class="axis"><strong id="ay">--</strong><span>Y</span></div><div class="axis"><strong id="az">--</strong><span>Z</span></div></div></div>
+<div class="card"><h2>Giroscopio (掳/s)</h2><div class="sensorgrid"><div class="axis"><strong id="gx">--</strong><span>X</span></div><div class="axis"><strong id="gy">--</strong><span>Y</span></div><div class="axis"><strong id="gz">--</strong><span>Z</span></div></div></div>
+</section>
+<section id="calibrar">
+<div class="card"><h2>Calibraci贸n de referencia</h2><p class="muted">Coloca el tel茅fono quieto sobre una superficie plana. Se promediar谩n lecturas disponibles durante 3 segundos. Esto crea una referencia de reposo; no cambia el hardware ni la sensibilidad del juego.</p><button class="action" id="calibrate">Iniciar calibraci贸n (3 s)</button><div class="status" id="calStatus">A煤n no hay una referencia guardada.</div></div>
+<div class="card"><h2>Prueba de estabilidad</h2><p class="muted">Mide la variaci贸n de movimiento durante 6 segundos. Es una prueba del sensor, no una medici贸n de punter铆a.</p><button class="action" id="test">Iniciar prueba (6 s)</button><div class="status" id="testStatus">Prueba pendiente.</div></div>
+</section>
+<section id="sensibilidad">
+<div class="card"><h2>Perfiles de sensibilidad</h2><p class="muted">Valores manuales de referencia en escala 0鈥�200. No son valores oficiales de Garena ni garantizan resultados concretos.</p><label class="muted" for="profile">Selecciona un perfil</label><select id="profile"><option>BR</option><option>DECLA</option><option>Lobo Solitario</option><option>PVP</option><option>COMPE</option></select><div class="profile" id="sliders"></div><div class="row"><button class="action" id="save">Guardar perfil</button><button class="action secondary" id="reset">Restablecer</button></div><div class="status" id="saveStatus">Los cambios se guardan en este navegador al pulsar Guardar.</div></div>
+</section>
+</main><footer>CALIBRADOR FF 路 Funciona localmente en este navegador 路 No modifica el juego</footer>
+<script>
+const names=['General','Punto rojo','Mira 2X','Mira 4X','Francotirador','C谩mara libre'];
+const defaults={BR:[100,95,85,80,45,75],DECLA:[100,95,85,80,45,75],'Lobo Solitario':[100,95,85,80,45,75],PVP:[100,95,85,80,45,75],COMPE:[100,95,85,80,45,75]};
+let data=JSON.parse(localStorage.getItem('cff_profiles')||'null')||structuredClone(defaults);
+let current={ax:0,ay:0,az:0,gx:0,gy:0,gz:0},listening=false,calSamples=[],testSamples=[],timer=null;
+const $=id=>document.getElementById(id);
+function tab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('active',s.id===id))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function render(){let p=$('profile').value;$('sliders').innerHTML='';names.forEach((n,i)=>{let v=data[p][i];let d=document.createElement('div');d.className='field';d.innerHTML=`<label><span>${n}</span><output>${v}</output></label><input type="range" min="0" max="200" value="${v}">`;let input=d.querySelector('input');input.oninput=()=>{d.querySelector('output').value=input.value;data[p][i]=+input.value};$('sliders').append(d)});$('homeProfile').textContent=p}
+$('profile').onchange=render;render();
+function fmt(v){return Number.isFinite(v)?v.toFixed(2):'--'}
+function update(e){let a=e.accelerationIncludingGravity||e.acceleration||{};let r=e.rotationRate||{};current={ax:a.x??0,ay:a.y??0,az:a.z??0,gx:r.alpha??0,gy:r.beta??0,gz:r.gamma??0};['ax','ay','az','gx','gy','gz'].forEach(k=>$(k).textContent=fmt(current[k]));if(calSamples)calSamples.push({...current});if(testSamples)testSamples.push({...current})}
+async function start(){try{
+if(typeof DeviceMotionEvent==='undefined')throw Error('Este navegador no ofrece lectura de movimiento.');
+const isApple=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+if(isApple && typeof DeviceMotionEvent.requestPermission==='function'){
+ const result=await DeviceMotionEvent.requestPermission();
+ if(result!=='granted')throw Error('Permiso de movimiento no concedido. Revisa los permisos del navegador.');
+}
+window.removeEventListener('devicemotion',update);
+window.addEventListener('devicemotion',update);
+listening=true;
+$('sensorStatus').textContent='Solicitando lecturas鈥� mueve suavemente el tel茅fono.';
+$('homeSensor').textContent='CONECTANDO';
+$('homeStatus').textContent='Esperando datos reales del aceler贸metro.';
+setTimeout(()=>{
+ if(listening && current.ax===0 && current.ay===0 && current.az===0 && current.gx===0 && current.gy===0 && current.gz===0){
+  $('sensorStatus').textContent='El navegador abri贸 el sensor, pero a煤n no llegan datos. Prueba en Chrome actualizado y revisa que el tel茅fono no est茅 en modo ahorro extremo.';
+  $('homeSensor').textContent='SIN DATOS';
+ } else if(listening){
+  $('sensorStatus').textContent='Sensores activos. Lecturas recibidas correctamente.';
+  $('homeSensor').textContent='ACTIVOS';
+  $('homeStatus').textContent='El navegador est谩 recibiendo eventos de movimiento.';
+ }
+},2500);
+}catch(e){$('sensorStatus').textContent='No se pudieron iniciar: '+e.message;$('homeStatus').textContent=e.message;$('homeSensor').textContent='NO DISPONIBLE'}}
+$('startSensors').onclick=start;$('stopSensors').onclick=()=>{window.removeEventListener('devicemotion',update);listening=false;$('sensorStatus').textContent='Sensores detenidos.';$('homeSensor').textContent='DETENIDOS'};
+function avg(arr,k){return arr.reduce((s,x)=>s+(x[k]||0),0)/arr.length}
+$('calibrate').onclick=()=>{if(!listening){$('calStatus').textContent='Primero inicia los sensores.';return}calSamples=[];$('calStatus').textContent='Midiendo durante 3 segundos鈥�';setTimeout(()=>{if(!calSamples.length){$('calStatus').textContent='No llegaron muestras. Comprueba permisos y vuelve a intentar.';return}let keys=['ax','ay','az','gx','gy','gz'];let base={};keys.forEach(k=>base[k]=avg(calSamples,k));localStorage.setItem('cff_baseline',JSON.stringify(base));$('calStatus').textContent='Referencia guardada con '+calSamples.length+' muestras. Reposo X/Y/Z: '+fmt(base.ax)+' / '+fmt(base.ay)+' / '+fmt(base.az);calSamples=null},3000)};
+$('test').onclick=()=>{if(!listening){$('testStatus').textContent='Primero inicia los sensores.';return}testSamples=[];$('testStatus').textContent='Midiendo durante 6 segundos鈥�';setTimeout(()=>{let n=testSamples.length;if(!n){$('testStatus').textContent='No llegaron muestras. Comprueba permisos.';return}let mean=avg(testSamples,'gx');let variance=testSamples.reduce((s,x)=>s+Math.pow(x.gx-mean,2),0)/n;let rms=Math.sqrt(variance);$('testStatus').textContent='Prueba terminada: '+n+' muestras. Variaci贸n del eje X del giroscopio: '+fmt(rms)+' 掳/s. Es una medici贸n del sensor, no una puntuaci贸n de punter铆a.';testSamples=null},6000)};
+$('save').onclick=()=>{localStorage.setItem('cff_profiles',JSON.stringify(data));$('saveStatus').textContent='Perfil '+$('profile').value+' guardado en este navegador.'};
+$('reset').onclick=()=>{let p=$('profile').value;data[p]=[...defaults[p]];render();$('saveStatus').textContent='Valores de referencia restaurados. Pulsa Guardar para conservarlos.'};
+</script>
+</body></html>
